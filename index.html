@@ -1,0 +1,3545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>TangentPedia</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet"
+>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0b0b0b;
+color:white;
+overflow-x:hidden;
+}
+
+:root{
+
+--yellow:#facc15;
+
+--card:#161616;
+
+--text:#ffffff;
+
+--gray:#9ca3af;
+
+}
+
+header{
+
+position:fixed;
+
+width:100%;
+
+top:0;
+
+z-index:1000;
+
+background:rgba(0,0,0,.9);
+
+backdrop-filter:blur(10px);
+
+}
+
+nav{
+
+max-width:1400px;
+
+margin:auto;
+
+padding:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+.logo{
+
+font-size:34px;
+
+font-weight:700;
+
+color:var(--yellow);
+
+}
+
+.menu{
+
+display:flex;
+
+gap:30px;
+
+}
+
+.menu a{
+
+color:white;
+
+text-decoration:none;
+
+font-weight:500;
+
+transition:.3s;
+
+}
+
+.menu a:hover{
+
+color:var(--yellow);
+
+}
+
+.hero{
+
+min-height:100vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+text-align:center;
+
+padding:100px 20px;
+
+background:
+linear-gradient(
+rgba(0,0,0,.75),
+rgba(0,0,0,.75)
+),
+
+url("https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1800&auto=format&fit=crop");
+
+background-size:cover;
+
+background-position:center;
+
+}
+
+.hero h1{
+
+font-size:5rem;
+
+color:var(--yellow);
+
+margin-bottom:20px;
+
+}
+
+.hero p{
+
+font-size:1.2rem;
+
+max-width:750px;
+
+margin:auto;
+
+color:#ddd;
+
+}
+
+.hero-buttons{
+
+margin-top:30px;
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+.btn{
+
+padding:15px 35px;
+
+border-radius:8px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+.primary{
+
+background:var(--yellow);
+
+color:black;
+
+}
+
+.secondary{
+
+border:1px solid var(--yellow);
+
+color:var(--yellow);
+
+}
+
+.stats{
+
+padding:80px 8%;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+
+}
+
+.stat{
+
+background:var(--card);
+
+padding:40px;
+
+border-radius:15px;
+
+text-align:center;
+
+}
+
+.stat h2{
+
+font-size:3rem;
+
+color:var(--yellow);
+
+}
+
+.stat p{
+
+margin-top:10px;
+
+color:#ccc;
+
+}
+
+.section-title{
+
+text-align:center;
+
+font-size:3rem;
+
+margin-bottom:50px;
+
+color:var(--yellow);
+
+}
+
+.categories{
+
+padding:80px 8%;
+
+}
+
+.category-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(200px,1fr));
+
+gap:20px;
+
+}
+
+.category{
+
+background:var(--card);
+
+padding:30px;
+
+border-radius:15px;
+
+text-align:center;
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.category:hover{
+
+transform:translateY(-8px);
+
+border:1px solid var(--yellow);
+
+}
+
+.feature-banner{
+
+padding:80px 8%;
+
+}
+
+.feature-card{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+background:var(--card);
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.feature-card img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+}
+
+.feature-content{
+
+padding:50px;
+
+}
+
+.feature-content h2{
+
+font-size:3rem;
+
+color:var(--yellow);
+
+margin-bottom:20px;
+
+}
+
+.feature-content p{
+
+line-height:1.7;
+
+color:#ddd;
+
+}
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.feature-card{
+grid-template-columns:1fr;
+}
+
+.menu{
+display:none;
+}
+
+}
+
+</style>
+
+
+<style>
+html { scroll-padding-top: 90px; }
+section[id] { scroll-margin-top: 85px; }
+button:focus-visible, a:focus-visible, .game-card:focus-visible {
+    outline: 2px solid #facc15;
+    outline-offset: 4px;
+}
+@media(max-width:900px) {
+    header nav { position: relative; }
+    .mobile-menu { display: block; }
+    .menu#mainMenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 18px 24px;
+        background: #080808;
+        flex-direction: column;
+        gap: 18px;
+        border-top: 1px solid #292929;
+    }
+    .menu#mainMenu.open { display: flex; }
+}
+@media(max-width:600px) {
+    .hero h1 { font-size: 2.5rem; }
+    .section-title { font-size: 2rem; }
+    .feature-content { padding: 28px; }
+    .feature-content h2, .about-content h2 { font-size: 2rem; }
+    .games-grid, .news-grid, .upcoming-grid, .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .search-wrapper { flex-direction: column; }
+    .search-box, .filter-btn { width: 100%; }
+    .modal { padding: 12px; }
+    .modal-content { padding: 20px; }
+    .modal img { height: 220px; }
+}
+</style>
+
+
+<style>
+.tp-auth-trigger{background:#facc15;color:#111;border:0;border-radius:8px;padding:9px 15px;font-weight:700;cursor:pointer}
+.tp-auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:18px;z-index:3000}
+.tp-auth-overlay.open{display:flex}
+.tp-auth-panel{width:min(440px,100%);background:#161616;border:1px solid #333;border-radius:16px;padding:26px;position:relative;color:#fff;box-shadow:0 20px 70px #0009}
+.tp-auth-panel h2{color:#facc15;margin:0 0 8px}.tp-auth-panel p{color:#aaa;font-size:14px;margin:0 0 18px}
+.tp-auth-panel label{display:block;font-size:13px;margin:12px 0 6px;color:#ddd}
+.tp-auth-panel input{width:100%;padding:12px;border:1px solid #444;border-radius:8px;background:#0b0b0b;color:white;outline:none}
+.tp-auth-panel input:focus{border-color:#facc15}.tp-auth-submit{width:100%;padding:12px;border:0;border-radius:8px;background:#facc15;color:#111;font-weight:700;margin-top:18px;cursor:pointer}
+.tp-auth-close{position:absolute;right:16px;top:12px;border:0;background:none;color:#fff;font-size:26px;cursor:pointer}
+.tp-auth-switch{color:#facc15;background:none;border:0;cursor:pointer;margin-top:16px}.tp-auth-message{min-height:22px;margin-top:12px!important;color:#facc15!important;overflow-wrap:anywhere}
+.tp-auth-user{color:#facc15;font-size:13px;margin-left:8px}
+@media(max-width:700px){.tp-auth-trigger{width:100%}}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">
+TangentPedia
+</div>
+
+<button class="mobile-menu" id="mobileMenuButton" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
+<div class="menu" id="mainMenu">
+
+<a href="#home">Home</a>
+
+<a href="#games">Games</a>
+
+<a href="#news">News</a>
+
+<a href="#about">About</a>
+
+<a href="#contact">Contact</a>
+<button class="tp-auth-trigger" id="tpAuthOpen" type="button">Login / Sign up</button>
+</div>
+
+</nav>
+
+</header>
+
+<section
+class="hero"
+id="home"
+>
+
+<div>
+
+<h1>
+TangentPedia
+</h1>
+
+<p>
+
+Discover thousands of games,
+gaming news, reviews, ratings,
+upcoming releases and game history.
+
+Built by Tangent from Nepal.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#games" class="btn primary">
+Explore Games
+</a>
+
+<a href="#about" class="btn secondary">
+About Tangent
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="stat">
+<h2>100K+</h2>
+<p>Games Database</p>
+</div>
+
+<div class="stat">
+<h2>50+</h2>
+<p>Platforms</p>
+</div>
+
+<div class="stat">
+<h2>500+</h2>
+<p>Genres & Tags</p>
+</div>
+
+<div class="stat">
+<h2>24/7</h2>
+<p>Gaming Discovery</p>
+</div>
+
+</section>
+
+<section class="categories">
+
+<h2 class="section-title">
+
+Popular Categories
+
+</h2>
+
+<div class="category-grid">
+
+<div class="category">Action</div>
+
+<div class="category">Adventure</div>
+
+<div class="category">RPG</div>
+
+<div class="category">FPS</div>
+
+<div class="category">Horror</div>
+
+<div class="category">Strategy</div>
+
+<div class="category">Open World</div>
+
+<div class="category">Survival</div>
+
+<div class="category">Sports</div>
+
+<div class="category">Racing</div>
+
+<div class="category">Indie</div>
+
+<div class="category">Multiplayer</div>
+
+</div>
+
+</section>
+
+<section class="feature-banner">
+
+<h2 class="section-title">
+
+Game Of The Year Spotlight
+
+</h2>
+
+<div class="feature-card">
+
+<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1600">
+
+<div class="feature-content">
+
+<h2>
+Grand Theft Auto VI
+</h2>
+
+<p>
+
+One of the most anticipated games in
+gaming history. Explore a vast open world,
+immersive storytelling and the next generation
+of Rockstar Games technology.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.games-section{
+padding:100px 8%;
+}
+
+.search-wrapper{
+max-width:900px;
+margin:auto;
+margin-bottom:50px;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.search-box{
+flex:1;
+padding:15px;
+border:none;
+border-radius:10px;
+background:#1f1f1f;
+color:white;
+font-size:16px;
+}
+
+.filter-btn{
+
+padding:15px 25px;
+
+background:#facc15;
+
+color:black;
+
+border:none;
+
+border-radius:10px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+.games-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(320px,1fr));
+
+gap:30px;
+
+}
+
+.game-card{
+
+background:#161616;
+
+border-radius:18px;
+
+overflow:hidden;
+
+transition:.3s;
+
+cursor:pointer;
+
+border:1px solid transparent;
+
+}
+
+.game-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#facc15;
+
+}
+
+.game-card img{
+
+width:100%;
+
+height:240px;
+
+object-fit:cover;
+
+}
+
+.game-info{
+
+padding:20px;
+
+}
+
+.game-info h3{
+
+color:#facc15;
+
+margin-bottom:10px;
+
+}
+
+.game-info p{
+
+color:#d1d5db;
+
+line-height:1.6;
+
+}
+
+.badge{
+
+display:inline-block;
+
+padding:6px 12px;
+
+background:#facc15;
+
+color:black;
+
+border-radius:50px;
+
+font-size:12px;
+
+font-weight:bold;
+
+margin-top:10px;
+
+}
+
+.news-section{
+
+padding:100px 8%;
+
+background:#111;
+
+}
+
+.news-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(350px,1fr));
+
+gap:25px;
+
+}
+
+.news-card{
+
+background:#161616;
+
+border-radius:15px;
+
+padding:25px;
+
+}
+
+.news-card h3{
+
+color:#facc15;
+
+margin-bottom:15px;
+
+}
+
+.upcoming-section{
+
+padding:100px 8%;
+
+}
+
+.upcoming-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(320px,1fr));
+
+gap:25px;
+
+}
+
+.upcoming-card{
+
+background:#161616;
+
+border-radius:15px;
+
+padding:25px;
+
+}
+
+.upcoming-card h3{
+
+color:#facc15;
+
+margin-bottom:10px;
+
+}
+
+.modal{
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,0,0,.9);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+padding:30px;
+
+z-index:5000;
+
+}
+
+.modal-content{
+
+max-width:900px;
+
+width:100%;
+
+background:#111;
+
+padding:30px;
+
+border-radius:20px;
+
+max-height:90vh;
+
+overflow:auto;
+
+}
+
+.close{
+
+float:right;
+
+font-size:32px;
+
+cursor:pointer;
+
+color:#facc15;
+
+}
+
+.modal img{
+
+width:100%;
+
+height:400px;
+
+object-fit:cover;
+
+border-radius:10px;
+
+margin-bottom:20px;
+
+}
+
+</style>
+
+<section
+class="games-section"
+id="games"
+>
+
+<h2 class="section-title">
+
+Game Database
+
+</h2>
+
+<div class="search-wrapper">
+
+<input
+type="text"
+id="searchInput"
+class="search-box"
+placeholder="Search Any Game..."
+>
+
+<button
+class="filter-btn"
+onclick="loadGames()"
+>
+
+Refresh
+
+</button>
+
+</div>
+
+<div
+class="games-grid"
+id="gamesGrid"
+>
+
+</div>
+
+</section>
+
+<section
+class="upcoming-section"
+>
+
+<h2 class="section-title">
+
+Upcoming Releases
+
+</h2>
+
+<div class="upcoming-grid">
+
+<div class="upcoming-card">
+
+<h3>GTA VI</h3>
+
+<p>
+
+One of the most anticipated
+open world games ever made.
+
+</p>
+
+</div>
+
+<div class="upcoming-card">
+
+<h3>Witcher 4</h3>
+
+<p>
+
+CD Projekt Red's next
+fantasy epic.
+
+</p>
+
+</div>
+
+<div class="upcoming-card">
+
+<h3>Marvel Wolverine</h3>
+
+<p>
+
+Next major superhero title
+from Insomniac Games.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section
+class="news-section"
+id="news"
+>
+
+<h2 class="section-title">
+
+Gaming News
+
+</h2>
+
+<div class="news-grid">
+
+<div class="news-card">
+
+<h3>
+
+Industry Growth
+
+</h3>
+
+<p>
+
+Gaming continues to expand worldwide,
+with millions of players joining every year.
+
+</p>
+
+</div>
+
+<div class="news-card">
+
+<h3>
+
+Open World Evolution
+
+</h3>
+
+<p>
+
+Modern games now feature larger
+worlds and deeper storytelling.
+
+</p>
+
+</div>
+
+<div class="news-card">
+
+<h3>
+
+Indie Revolution
+
+</h3>
+
+<p>
+
+Independent developers are creating
+some of the most innovative games.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<div
+class="modal"
+id="modal"
+>
+
+<div
+class="modal-content"
+id="modalContent"
+>
+
+<span
+class="close"
+onclick="closeModal()"
+>
+
+&times;
+
+</span>
+
+</div>
+
+</div>
+
+<script>
+// RAWG requests go through a Netlify Function so the API key stays server-side.
+const RAWG_BASE_URL = "/api/rawg";
+const gamesGrid = document.getElementById("gamesGrid");
+const searchInput = document.getElementById("searchInput");
+const modal = document.getElementById("modal");
+const modalContent = document.getElementById("modalContent");
+
+let searchTimer;
+let activeRequest;
+let latestSearch = "";
+
+function showGridMessage(message) {
+    gamesGrid.replaceChildren();
+    const p = document.createElement("p");
+    p.textContent = message;
+    p.style.gridColumn = "1 / -1";
+    p.style.textAlign = "center";
+    gamesGrid.appendChild(p);
+}
+
+async function rawgRequest(endpoint, params = {}, signal) {
+    const url = new URL(`${RAWG_BASE_URL}/${endpoint}`, window.location.origin);
+    url.search = new URLSearchParams(params).toString();
+
+    const response = await fetch(url, { signal });
+    if (!response.ok) {
+        if (response.status === 401 || response.status === 403) {
+            throw new Error("RAWG rejected the API key. Check that it is valid and active.");
+        }
+        if (response.status === 429) {
+            throw new Error("RAWG rate limit reached. Please wait and try again.");
+        }
+        throw new Error(`RAWG request failed (${response.status}).`);
+    }
+    return response.json();
+}
+
+async function loadGames() {
+    if (activeRequest) activeRequest.abort();
+    activeRequest = new AbortController();
+
+    const query = searchInput.value.trim();
+    latestSearch = query;
+    showGridMessage("Loading games...");
+
+    try {
+        const params = { page_size: "24" };
+        if (query) params.search = query;
+
+        const data = await rawgRequest("games", params, activeRequest.signal);
+        if (query !== latestSearch) return;
+
+        if (!Array.isArray(data.results) || data.results.length === 0) {
+            showGridMessage("No games found. Try another search.");
+            return;
+        }
+        renderGames(data.results);
+    } catch (error) {
+        if (error.name === "AbortError") return;
+        showGridMessage(error.message || "Couldn't load games. Check your connection.");
+        console.error("Game loading error:", error);
+    }
+}
+
+function renderGames(games) {
+    gamesGrid.replaceChildren();
+
+    games.forEach(game => {
+        const card = document.createElement("article");
+        card.className = "game-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `View details for ${game.name || "this game"}`);
+
+        const image = document.createElement("img");
+        image.src = game.background_image || "";
+        image.alt = game.name ? `${game.name} artwork` : "Game artwork";
+        image.loading = "lazy";
+        image.referrerPolicy = "no-referrer";
+        image.addEventListener("error", () => image.style.display = "none");
+
+        const info = document.createElement("div");
+        info.className = "game-info";
+
+        const title = document.createElement("h3");
+        title.textContent = game.name || "Untitled game";
+
+        const rating = document.createElement("p");
+        rating.textContent = `⭐ Rating: ${game.rating ?? "Not rated"}`;
+
+        const released = document.createElement("p");
+        released.textContent = `📅 Released: ${game.released || "Unknown"}`;
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "View Details";
+
+        info.append(title, rating, released, badge);
+        card.append(image, info);
+
+        const openDetails = () => {
+            if (game.slug) showDetails(game.slug);
+        };
+        card.addEventListener("click", openDetails);
+        card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openDetails();
+            }
+        });
+        gamesGrid.appendChild(card);
+    });
+}
+
+async function showDetails(slug) {
+    modal.style.display = "flex";
+    modalContent.replaceChildren();
+
+    const closeButton = document.createElement("span");
+    closeButton.className = "close";
+    closeButton.textContent = "×";
+    closeButton.setAttribute("role", "button");
+    closeButton.setAttribute("tabindex", "0");
+    closeButton.setAttribute("aria-label", "Close game details");
+    closeButton.addEventListener("click", closeModal);
+    closeButton.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") closeModal();
+    });
+
+    const message = document.createElement("p");
+    message.textContent = "Loading game details...";
+    modalContent.append(closeButton, message);
+
+    try {
+        const game = await rawgRequest(`games/${encodeURIComponent(slug)}`);
+        if (modal.style.display !== "flex") return;
+
+        modalContent.replaceChildren(closeButton);
+
+        if (game.background_image) {
+            const image = document.createElement("img");
+            image.src = game.background_image;
+            image.alt = `${game.name || "Game"} artwork`;
+            image.referrerPolicy = "no-referrer";
+            modalContent.appendChild(image);
+        }
+
+        const title = document.createElement("h1");
+        title.textContent = game.name || "Game details";
+
+        const description = document.createElement("p");
+        description.textContent = game.description_raw
+            ? game.description_raw.slice(0, 1500)
+            : "No information available.";
+
+        const rating = document.createElement("p");
+        rating.textContent = `🎮 Rating: ${game.rating ?? "Not rated"}`;
+
+        const released = document.createElement("p");
+        released.textContent = `📅 Released: ${game.released || "Unknown"}`;
+
+        modalContent.append(title, description, rating, released);
+    } catch (error) {
+        message.textContent = error.message || "Couldn't load game details.";
+        console.error("Game details error:", error);
+    }
+}
+
+function closeModal() {
+    modal.style.display = "none";
+}
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) closeModal();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+});
+
+searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(loadGames, 350);
+});
+
+loadGames();
+</script>
+
+<style>
+
+.about-section{
+
+padding:120px 8%;
+
+background:#0e0e0e;
+
+}
+
+.about-grid{
+
+display:grid;
+
+grid-template-columns:350px 1fr;
+
+gap:60px;
+
+align-items:center;
+
+}
+
+.profile-card{
+
+background:#161616;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+.profile-image{
+
+width:220px;
+
+height:220px;
+
+border-radius:50%;
+
+margin:auto;
+
+background:#222;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:90px;
+
+color:#facc15;
+
+margin-bottom:20px;
+
+}
+
+.profile-card h2{
+
+color:#facc15;
+
+margin-bottom:10px;
+
+}
+
+.profile-card p{
+
+color:#d1d5db;
+
+}
+
+.about-content h2{
+
+font-size:3rem;
+
+color:#facc15;
+
+margin-bottom:20px;
+
+}
+
+.about-content p{
+
+line-height:1.8;
+
+color:#d1d5db;
+
+margin-bottom:20px;
+
+}
+
+.skills-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.skill-card{
+
+background:#161616;
+
+padding:25px;
+
+border-radius:15px;
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+.skill-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.skill-card h3{
+
+color:#facc15;
+
+margin-bottom:10px;
+
+}
+
+.contact-section{
+
+padding:120px 8%;
+
+}
+
+.contact-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(350px,1fr));
+
+gap:30px;
+
+}
+
+.contact-card{
+
+background:#161616;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+.contact-card h3{
+
+color:#facc15;
+
+margin-bottom:15px;
+
+}
+
+.contact-card a{
+
+color:white;
+
+text-decoration:none;
+
+}
+
+.timeline{
+
+padding:120px 8%;
+
+background:#111;
+
+}
+
+.timeline-item{
+
+background:#161616;
+
+padding:30px;
+
+border-left:4px solid #facc15;
+
+margin-bottom:25px;
+
+border-radius:10px;
+
+}
+
+.timeline-item h3{
+
+color:#facc15;
+
+margin-bottom:10px;
+
+}
+
+.footer{
+
+background:#000;
+
+padding:80px 8%;
+
+}
+
+.footer-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+}
+
+.footer-col h3{
+
+color:#facc15;
+
+margin-bottom:20px;
+
+}
+
+.footer-col ul{
+
+list-style:none;
+
+}
+
+.footer-col li{
+
+margin-bottom:10px;
+
+}
+
+.footer-col a{
+
+text-decoration:none;
+
+color:#d1d5db;
+
+}
+
+.copyright{
+
+text-align:center;
+
+margin-top:40px;
+
+padding-top:20px;
+
+border-top:1px solid #222;
+
+color:#777;
+
+}
+
+.top-btn{
+
+position:fixed;
+
+right:20px;
+
+bottom:20px;
+
+width:60px;
+
+height:60px;
+
+border:none;
+
+border-radius:50%;
+
+background:#facc15;
+
+color:black;
+
+font-size:24px;
+
+cursor:pointer;
+
+display:none;
+
+z-index:9999;
+
+}
+
+.show{
+
+display:block;
+
+}
+
+@media(max-width:900px){
+
+.about-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
+<section
+class="about-section"
+id="about"
+>
+
+<h2 class="section-title">
+
+About Tangent
+
+</h2>
+
+<div class="about-grid">
+
+<div class="profile-card">
+
+<div class="profile-image">
+
+🎮
+
+</div>
+
+<h2>
+
+Tangent
+
+</h2>
+
+<p>
+
+Nepal 🇳🇵
+
+</p>
+
+</div>
+
+<div class="about-content">
+
+<h2>
+
+Gaming. Science. Learning.
+
+</h2>
+
+<p>
+
+Hello, I'm Tangent from Nepal.
+
+I created TangentPedia because of my
+passion for gaming and technology.
+
+This project aims to become a massive
+gaming encyclopedia where gamers
+can learn about the latest releases,
+classic masterpieces and upcoming titles.
+
+</p>
+
+<p>
+
+Beyond gaming I am deeply interested in
+Physics, Chemistry and Mathematics.
+
+I enjoy understanding how the world works,
+solving problems and learning new concepts.
+
+</p>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+
+<h3>
+
+Physics
+
+</h3>
+
+<p>
+
+Exploring the laws of nature
+and the universe.
+
+</p>
+
+</div>
+
+<div class="skill-card">
+
+<h3>
+
+Chemistry
+
+</h3>
+
+<p>
+
+Understanding matter,
+reactions and molecules.
+
+</p>
+
+</div>
+
+<div class="skill-card">
+
+<h3>
+
+Mathematics
+
+</h3>
+
+<p>
+
+Developing analytical
+and logical thinking.
+
+</p>
+
+</div>
+
+<div class="skill-card">
+
+<h3>
+
+Gaming
+
+</h3>
+
+<p>
+
+Passionate about discovering
+and reviewing games.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section
+class="timeline"
+>
+
+<h2 class="section-title">
+
+My Journey
+
+</h2>
+
+<div class="timeline-item">
+
+<h3>
+
+Gaming Passion
+
+</h3>
+
+<p>
+
+Started exploring games and gaming
+communities from a young age.
+
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+
+Learning Technology
+
+</h3>
+
+<p>
+
+Began learning website development,
+programming and digital skills.
+
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+
+Building TangentPedia
+
+</h3>
+
+<p>
+
+Working on creating an extensive gaming
+encyclopedia for gamers worldwide.
+
+</p>
+
+</div>
+
+</section>
+
+<section
+class="contact-section"
+id="contact"
+>
+
+<h2 class="section-title">
+
+Connect With Me
+
+</h2>
+
+<div class="contact-grid">
+
+<div class="contact-card">
+
+<h3>
+
+Discord
+
+</h3>
+
+<p>
+
+legend.1221.tan.prj
+
+</p>
+
+</div>
+
+<div class="contact-card">
+
+<h3>
+
+Instagram
+
+</h3>
+
+<p>
+
+tangentx_prajwal1
+
+</p>
+
+</div>
+
+<div class="contact-card">
+
+<h3>
+
+TangentPedia
+
+</h3>
+
+<p>
+
+Gaming Encyclopedia Project
+Built By Tangent.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<div class="footer-grid">
+
+<div class="footer-col">
+
+<h3>
+
+TangentPedia
+
+</h3>
+
+<p>
+
+A gaming encyclopedia designed for
+discovering games, learning history,
+and exploring gaming culture.
+
+</p>
+
+</div>
+
+<div class="footer-col">
+
+<h3>
+
+Navigation
+
+</h3>
+
+<ul>
+
+<li><a href="#home">Home</a></li>
+
+<li><a href="#games">Games</a></li>
+
+<li><a href="#news">News</a></li>
+
+<li><a href="#about">About</a></li>
+
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</div>
+
+<div class="footer-col">
+
+<h3>
+
+Creator
+
+</h3>
+
+<ul>
+
+<li>Tangent</li>
+
+<li>Nepal 🇳🇵</li>
+
+<li>Physics</li>
+
+<li>Chemistry</li>
+
+<li>Mathematics</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="copyright">
+
+© 2026 TangentPedia.
+Created and Developed by Tangent.
+
+</div>
+
+</footer>
+
+<button
+class="top-btn"
+id="topBtn"
+onclick="window.scrollTo({top:0,behavior:'smooth'})"
+>
+
+↑
+
+</button>
+
+<script>
+
+const topBtn = document.getElementById("topBtn");
+const mobileMenuButton = document.getElementById("mobileMenuButton");
+const mainMenu = document.getElementById("mainMenu");
+
+if (mobileMenuButton && mainMenu) {
+    mobileMenuButton.addEventListener("click", () => {
+        const isOpen = mainMenu.classList.toggle("open");
+        mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
+        mobileMenuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    mainMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            mainMenu.classList.remove("open");
+            mobileMenuButton.setAttribute("aria-expanded", "false");
+            mobileMenuButton.textContent = "☰";
+        });
+    });
+}
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY > 500){
+
+topBtn.classList.add("show");
+
+}
+else{
+
+topBtn.classList.remove("show");
+
+}
+
+});
+
+</script>
+
+<style>
+
+.loader{
+
+position:fixed;
+
+inset:0;
+
+background:#000;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:99999;
+
+flex-direction:column;
+
+}
+
+.loader h1{
+
+color:#facc15;
+
+font-size:3rem;
+
+}
+
+.loader p{
+
+margin-top:15px;
+
+color:#999;
+
+}
+
+.platforms{
+
+padding:120px 8%;
+
+background:#111;
+
+}
+
+.platform-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+
+}
+
+.platform-card{
+
+background:#161616;
+
+padding:30px;
+
+border-radius:16px;
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+.platform-card:hover{
+
+transform:translateY(-8px);
+
+border:1px solid #facc15;
+
+}
+
+.platform-card h3{
+
+color:#facc15;
+
+font-size:1.6rem;
+
+}
+
+.gallery{
+
+padding:120px 8%;
+
+}
+
+.gallery-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(350px,1fr));
+
+gap:20px;
+
+}
+
+.gallery-grid img{
+
+width:100%;
+
+height:240px;
+
+object-fit:cover;
+
+border-radius:15px;
+
+transition:.4s;
+
+}
+
+.gallery-grid img:hover{
+
+transform:scale(1.05);
+
+}
+
+.newsletter{
+
+padding:120px 8%;
+
+background:#111;
+
+text-align:center;
+
+}
+
+.newsletter h2{
+
+font-size:3rem;
+
+color:#facc15;
+
+margin-bottom:20px;
+
+}
+
+.newsletter p{
+
+max-width:700px;
+
+margin:auto;
+
+margin-bottom:30px;
+
+color:#d1d5db;
+
+}
+
+.newsletter input{
+
+width:450px;
+
+max-width:90%;
+
+padding:16px;
+
+border:none;
+
+border-radius:10px;
+
+background:#161616;
+
+color:white;
+
+}
+
+.newsletter button{
+
+padding:16px 30px;
+
+background:#facc15;
+
+color:black;
+
+font-weight:bold;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+margin-top:15px;
+
+}
+
+.mobile-menu{
+
+display:none;
+
+font-size:28px;
+
+cursor:pointer;
+
+color:#facc15;
+
+}
+
+.fade-up{
+
+opacity:0;
+
+transform:translateY(50px);
+
+transition:1s;
+
+}
+
+.fade-up.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+@media(max-width:900px){
+
+.mobile-menu{
+
+display:block;
+
+}
+
+.menu{
+
+display:none !important;
+
+}
+
+}
+
+</style>
+
+<div class="loader" id="loader">
+
+<h1>
+
+TangentPedia
+
+</h1>
+
+<p>
+
+Loading Gaming Universe...
+
+</p>
+
+</div>
+
+<section class="platforms fade-up">
+
+<h2 class="section-title">
+
+Gaming Platforms
+
+</h2>
+
+<div class="platform-grid">
+
+<div class="platform-card">
+<h3>PC</h3>
+</div>
+
+<div class="platform-card">
+<h3>PlayStation</h3>
+</div>
+
+<div class="platform-card">
+<h3>Xbox</h3>
+</div>
+
+<div class="platform-card">
+<h3>Nintendo</h3>
+</div>
+
+<div class="platform-card">
+<h3>Mobile</h3>
+</div>
+
+<div class="platform-card">
+<h3>Cloud Gaming</h3>
+</div>
+
+</div>
+
+</section>
+
+<section class="gallery fade-up">
+
+<h2 class="section-title">
+
+Featured Screenshots
+
+</h2>
+
+<div class="gallery-grid">
+
+<img src="https://images.unsplash.com/photo-1542751110-97427bbecf20">
+
+<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420">
+
+<img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8">
+
+<img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc">
+
+<img src="https://images.unsplash.com/photo-1511882150382-421056c89033">
+
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+
+</div>
+
+</section>
+
+<section class="newsletter fade-up">
+
+<h2>
+
+Join TangentPedia
+
+</h2>
+
+<p>
+
+Stay connected with the latest games,
+industry news and upcoming releases.
+
+</p>
+
+<input
+type="email"
+placeholder="Your Email Address"
+>
+
+<br>
+
+<button>
+
+Join Community
+
+</button>
+
+</section>
+
+<script>
+
+window.addEventListener("load",()=>{
+
+setTimeout(()=>{
+
+document.getElementById("loader")
+.style.display="none";
+
+},1500);
+
+});
+
+const observer = new IntersectionObserver(
+
+(entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+},
+
+{
+threshold:.15
+}
+
+);
+
+document
+.querySelectorAll(".fade-up")
+.forEach(el=>{
+
+observer.observe(el);
+
+});
+
+const stats = document.querySelectorAll(".stat h2");
+
+stats.forEach(stat => {
+    const original = stat.textContent.trim();
+    if (original.includes("/")) return;
+
+    const match = original.match(/^([\d,]+)(.*)$/);
+    if (!match) return;
+
+    const target = Number(match[1].replace(/,/g, ""));
+    const suffix = match[2];
+    if (!Number.isFinite(target) || target <= 0) return;
+
+    let count = 0;
+    const increment = Math.max(1, Math.ceil(target / 80));
+
+    const update = () => {
+        count = Math.min(count + increment, target);
+        stat.textContent = count.toLocaleString() + suffix;
+        if (count < target) requestAnimationFrame(update);
+    };
+
+    stat.textContent = "0" + suffix;
+    requestAnimationFrame(update);
+});
+
+</script>
+
+
+<style>
+
+.achievements{
+
+padding:120px 8%;
+
+background:#0d0d0d;
+
+}
+
+.achievement-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+}
+
+.achievement{
+
+background:#161616;
+
+padding:30px;
+
+border-radius:16px;
+
+text-align:center;
+
+}
+
+.achievement h3{
+
+color:#facc15;
+
+margin-bottom:15px;
+
+}
+
+.review-section{
+
+padding:120px 8%;
+
+}
+
+.review-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(320px,1fr));
+
+gap:25px;
+
+}
+
+.review{
+
+background:#161616;
+
+padding:30px;
+
+border-radius:16px;
+
+}
+
+.review h4{
+
+color:#facc15;
+
+margin-bottom:15px;
+
+}
+
+.team-section{
+
+padding:120px 8%;
+
+background:#111;
+
+text-align:center;
+
+}
+
+.creator-card{
+
+max-width:900px;
+
+margin:auto;
+
+background:#161616;
+
+padding:50px;
+
+border-radius:20px;
+
+}
+
+.creator-card h2{
+
+color:#facc15;
+
+font-size:3rem;
+
+margin-bottom:20px;
+
+}
+
+.creator-card p{
+
+line-height:1.8;
+
+color:#d1d5db;
+
+}
+
+.quote-section{
+
+padding:100px 8%;
+
+text-align:center;
+
+}
+
+.quote{
+
+font-size:2rem;
+
+font-style:italic;
+
+max-width:900px;
+
+margin:auto;
+
+color:#facc15;
+
+}
+
+.future-section{
+
+padding:120px 8%;
+
+background:#111;
+
+}
+
+.future-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+
+gap:25px;
+
+}
+
+.future-card{
+
+background:#161616;
+
+padding:30px;
+
+border-radius:16px;
+
+}
+
+.future-card h3{
+
+color:#facc15;
+
+margin-bottom:15px;
+
+}
+
+.social-bar{
+
+position:fixed;
+
+left:15px;
+
+top:50%;
+
+transform:translateY(-50%);
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+z-index:999;
+
+}
+
+.social-icon{
+
+width:50px;
+
+height:50px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+background:#161616;
+
+border-radius:50%;
+
+color:#facc15;
+
+font-weight:bold;
+
+}
+
+@media(max-width:900px){
+
+.social-bar{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+<div class="social-bar">
+
+<div class="social-icon">
+
+D
+
+</div>
+
+<div class="social-icon">
+
+I
+
+</div>
+
+<div class="social-icon">
+
+T
+
+</div>
+
+</div>
+
+<section class="achievements fade-up">
+
+<h2 class="section-title">
+
+TangentPedia Milestones
+
+</h2>
+
+<div class="achievement-grid">
+
+<div class="achievement">
+
+<h3>
+
+100K+
+
+</h3>
+
+<p>
+
+Potential Games Database
+
+</p>
+
+</div>
+
+<div class="achievement">
+
+<h3>
+
+50+
+
+</h3>
+
+<p>
+
+Gaming Platforms Covered
+
+</p>
+
+</div>
+
+<div class="achievement">
+
+<h3>
+
+500+
+
+</h3>
+
+<p>
+
+Genres And Tags
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="review-section fade-up">
+
+<h2 class="section-title">
+
+Community Highlights
+
+</h2>
+
+<div class="review-grid">
+
+<div class="review">
+
+<h4>
+
+AAA Gaming
+
+</h4>
+
+<p>
+
+Explore the latest blockbuster
+games from leading developers.
+
+</p>
+
+</div>
+
+<div class="review">
+
+<h4>
+
+Classic Legends
+
+</h4>
+
+<p>
+
+Rediscover games that shaped
+gaming history.
+
+</p>
+
+</div>
+
+<div class="review">
+
+<h4>
+
+Upcoming Releases
+
+</h4>
+
+<p>
+
+Stay informed about future
+masterpieces before launch.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="quote-section fade-up">
+
+<p class="quote">
+
+"Gaming is not just entertainment.
+It is exploration, creativity,
+storytelling and imagination."
+
+</p>
+
+</section>
+
+<section class="team-section fade-up">
+
+<div class="creator-card">
+
+<h2>
+
+Built By Tangent
+
+</h2>
+
+<p>
+
+Hello, I'm Tangent from Nepal.
+
+I am passionate about gaming,
+science and technology.
+
+This website began as a personal
+vision to create a professional
+gaming encyclopedia where players
+can discover games, explore gaming
+history and learn more about the
+industry.
+
+My interests extend beyond gaming
+into Physics, Chemistry and
+Mathematics, fields that continue
+to inspire curiosity and learning.
+
+</p>
+
+</div>
+
+</section>
+
+<section class="future-section fade-up">
+
+<h2 class="section-title">
+
+Future Roadmap
+
+</h2>
+
+<div class="future-grid">
+
+<div class="future-card">
+
+<h3>
+
+User Accounts
+
+</h3>
+
+<p>
+
+Create profiles and save
+favorite games.
+
+</p>
+
+</div>
+
+<div class="future-card">
+
+<h3>
+
+Game Reviews
+
+</h3>
+
+<p>
+
+Community ratings and
+detailed reviews.
+
+</p>
+
+</div>
+
+<div class="future-card">
+
+<h3>
+
+Gaming News Hub
+
+</h3>
+
+<p>
+
+Latest announcements
+and gaming updates.
+
+</p>
+
+</div>
+
+<div class="future-card">
+
+<h3>
+
+AI Recommendations
+
+</h3>
+
+<p>
+
+Personalized game
+suggestions.
+
+</p>
+
+</div>
+
+<div class="future-card">
+
+<h3>
+
+Achievements System
+
+</h3>
+
+<p>
+
+Track gaming activity
+and collections.
+
+</p>
+
+</div>
+
+<div class="future-card">
+
+<h3>
+
+Developer Profiles
+
+</h3>
+
+<p>
+
+Discover game studios
+and publishers.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.leaderboard{
+
+padding:120px 8%;
+
+background:#111;
+
+}
+
+.leaderboard-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+}
+
+.rank-card{
+
+background:#161616;
+
+padding:30px;
+
+border-radius:15px;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.rank-number{
+
+position:absolute;
+
+top:15px;
+
+right:20px;
+
+font-size:3rem;
+
+font-weight:bold;
+
+color:#333;
+
+}
+
+.rank-card h3{
+
+color:#facc15;
+
+margin-bottom:10px;
+
+}
+
+.faq{
+
+padding:120px 8%;
+
+}
+
+.faq-item{
+
+background:#161616;
+
+margin-bottom:15px;
+
+padding:25px;
+
+border-radius:10px;
+
+}
+
+.faq-item h3{
+
+color:#facc15;
+
+margin-bottom:10px;
+
+}
+
+.quote-banner{
+
+padding:100px 8%;
+
+text-align:center;
+
+background:
+linear-gradient(
+45deg,
+#facc15,
+#eab308
+);
+
+color:black;
+
+}
+
+.quote-banner h2{
+
+font-size:3rem;
+
+}
+
+.quote-banner p{
+
+margin-top:20px;
+
+font-size:1.2rem;
+
+max-width:900px;
+
+margin-left:auto;
+
+margin-right:auto;
+
+}
+
+</style>
+
+<section class="leaderboard">
+
+<h2 class="section-title">
+
+Top Rated Games
+
+</h2>
+
+<div class="leaderboard-grid">
+
+<div class="rank-card">
+
+<div class="rank-number">1</div>
+
+<h3>Elden Ring</h3>
+
+<p>
+Award-winning RPG from FromSoftware.
+</p>
+
+</div>
+
+<div class="rank-card">
+
+<div class="rank-number">2</div>
+
+<h3>Red Dead Redemption 2</h3>
+
+<p>
+Rockstar's western masterpiece.
+</p>
+
+</div>
+
+<div class="rank-card">
+
+<div class="rank-number">3</div>
+
+<h3>The Witcher 3</h3>
+
+<p>
+Legendary open-world fantasy RPG.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="quote-banner">
+
+<h2>
+
+Gaming Beyond Entertainment
+
+</h2>
+
+<p>
+
+Games are stories, experiences,
+communities and art forms that inspire
+millions around the world.
+
+</p>
+
+</section>
+
+<section class="faq">
+
+<h2 class="section-title">
+
+Frequently Asked Questions
+
+</h2>
+
+<div class="faq-item">
+
+<h3>
+What is TangentPedia?
+</h3>
+
+<p>
+A gaming encyclopedia project created
+to help gamers discover and learn
+about games.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>
+Who created TangentPedia?
+</h3>
+
+<p>
+Tangent from Nepal.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>
+What topics does Tangent enjoy?
+</h3>
+
+<p>
+Gaming, Physics, Chemistry and Mathematics.
+</p>
+
+</div>
+
+</section>
+
+<style>
+
+.dashboard-section{
+
+padding:120px 8%;
+
+background:#0b0b0b;
+
+}
+
+.dashboard-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+}
+
+.dashboard-card{
+
+background:#161616;
+
+padding:35px;
+
+border-radius:16px;
+
+text-align:center;
+
+}
+
+.dashboard-card h3{
+
+color:#facc15;
+
+margin-bottom:15px;
+
+}
+
+.dashboard-value{
+
+font-size:3rem;
+
+font-weight:bold;
+
+color:white;
+
+}
+
+.theme-toggle{
+
+position:fixed;
+
+right:20px;
+
+top:100px;
+
+width:60px;
+
+height:60px;
+
+border:none;
+
+border-radius:50%;
+
+background:#facc15;
+
+cursor:pointer;
+
+font-size:22px;
+
+z-index:9999;
+
+}
+
+.light-mode{
+
+background:#f5f5f5;
+
+color:#111;
+
+}
+
+.light-mode .card,
+.light-mode .game-card,
+.light-mode .stat,
+.light-mode .category,
+.light-mode .dashboard-card,
+.light-mode .review,
+.light-mode .achievement,
+.light-mode .contact-card,
+.light-mode .skill-card,
+.light-mode .future-card{
+
+background:#ffffff;
+color:#111;
+
+}
+
+.final-banner{
+
+padding:120px 8%;
+
+text-align:center;
+
+background:
+linear-gradient(
+135deg,
+#facc15,
+#eab308
+);
+
+color:black;
+
+}
+
+.final-banner h2{
+
+font-size:4rem;
+
+margin-bottom:20px;
+
+}
+
+.final-banner p{
+
+font-size:1.2rem;
+
+max-width:900px;
+
+margin:auto;
+
+}
+
+.version-badge{
+
+display:inline-block;
+
+padding:10px 20px;
+
+background:black;
+
+color:#facc15;
+
+border-radius:50px;
+
+margin-top:30px;
+
+font-weight:bold;
+
+}
+
+</style>
+
+<button
+class="theme-toggle"
+onclick="toggleTheme()"
+>
+
+🌙
+
+</button>
+
+<section class="dashboard-section">
+
+<h2 class="section-title">
+
+TangentPedia Dashboard
+
+</h2>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-card">
+
+<h3>
+
+Games Loaded
+
+</h3>
+
+<div class="dashboard-value">
+
+100K+
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>
+
+Platforms
+
+</h3>
+
+<div class="dashboard-value">
+
+50+
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>
+
+Genres
+
+</h3>
+
+<div class="dashboard-value">
+
+500+
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>
+
+Project Status
+
+</h3>
+
+<div class="dashboard-value">
+
+LIVE
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="final-banner">
+
+<h2>
+
+Welcome To TangentPedia
+
+</h2>
+
+<p>
+
+A gaming encyclopedia project built
+by Tangent from Nepal.
+
+Created for discovering games,
+tracking releases, exploring gaming
+history and sharing passion for
+gaming with the community.
+
+Powered by curiosity,
+learning and creativity.
+
+</p>
+
+<div class="version-badge">
+
+TangentPedia Version 1.0
+
+</div>
+
+</section>
+
+<script>
+
+function toggleTheme(){
+
+document.body.classList.toggle(
+"light-mode"
+);
+
+}
+
+</script>
+
+
+
+<div class="tp-auth-overlay" id="tpAuthOverlay" role="dialog" aria-modal="true" aria-labelledby="tpAuthTitle">
+  <div class="tp-auth-panel">
+    <button class="tp-auth-close" id="tpAuthClose" type="button" aria-label="Close">&times;</button>
+    <h2 id="tpAuthTitle">Welcome to TangentPedia</h2>
+    <p id="tpAuthSubtitle">Sign in or create your account.</p>
+    <form id="tpAuthForm">
+      <div id="tpUsernameWrap"><label for="tpUsername">Username</label><input id="tpUsername" name="username" minlength="3" maxlength="20" autocomplete="username" pattern="[A-Za-z0-9_]{3,20}" placeholder="your_username"></div>
+      <div id="tpEmailWrap"><label for="tpEmail">Email</label><input id="tpEmail" name="email" type="text" autocomplete="username" placeholder="you@example.com"></div>
+      <label for="tpPassword">Password</label><input id="tpPassword" name="password" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters">
+      <button class="tp-auth-submit" id="tpAuthSubmit" type="submit">Continue</button>
+    </form>
+    <button class="tp-auth-switch" id="tpAuthSwitch" type="button">Need an account? Sign up</button>
+    <p class="tp-auth-message" id="tpAuthMessage" aria-live="polite"></p>
+  </div>
+</div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'https://xzqipiaijfrcvfltecjk.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_0UITHmc4a97SMDeDnsOIgQ_WY9yvjqf';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = (id) => document.getElementById(id);
+const overlay = $('tpAuthOverlay'), form = $('tpAuthForm'), message = $('tpAuthMessage');
+let mode = 'login';
+function setMessage(text){ message.textContent = text; }
+function setMode(next){
+  mode = next;
+  $('tpAuthTitle').textContent = mode === 'signup' ? 'Create your account' : 'Welcome back';
+  $('tpAuthSubtitle').textContent = mode === 'signup' ? 'Join the TangentPedia community.' : 'Sign in using your username or email.';
+  $('tpUsernameWrap').style.display = mode === 'signup' ? 'block' : 'none';
+  $('tpEmailWrap').style.display = 'block';
+  $('tpEmailWrap').querySelector('label').textContent = mode === 'signup' ? 'Email' : 'Email or username';
+  $('tpEmail').placeholder = mode === 'signup' ? 'you@example.com' : 'you@example.com or username';
+  $('tpAuthSubmit').textContent = mode === 'signup' ? 'Create account' : 'Login';
+  $('tpAuthSwitch').textContent = mode === 'signup' ? 'Already have an account? Login' : 'Need an account? Sign up';
+  $('tpPassword').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+  $('tpUsername').required = mode === 'signup'; $('tpEmail').required = mode === 'signup';
+  setMessage('');
+}
+$('tpAuthOpen').addEventListener('click', async () => {
+  const { data } = await supabase.auth.getSession();
+  if (data.session) {
+    if (window.confirm('Log out of TangentPedia?')) { await supabase.auth.signOut(); setMessage('You have been logged out.'); $('tpAuthOpen').textContent = 'Login / Sign up'; }
+    return;
+  }
+  overlay.classList.add('open'); setMode('login');
+});
+$('tpAuthClose').addEventListener('click', () => overlay.classList.remove('open'));
+overlay.addEventListener('click', e => { if(e.target === overlay) overlay.classList.remove('open'); });
+$('tpAuthSwitch').addEventListener('click', () => setMode(mode === 'login' ? 'signup' : 'login'));
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const password = $('tpPassword').value;
+  const submit = $('tpAuthSubmit'); submit.disabled = true; setMessage('Please wait...');
+  try {
+    if(mode === 'signup') {
+      const username = $('tpUsername').value.trim().toLowerCase();
+      const email = $('tpEmail').value.trim().toLowerCase();
+      if(!/^[a-z0-9_]{3,20}$/.test(username)) throw new Error('Username must be 3–20 characters: lowercase letters, numbers or underscores.');
+      const { error } = await supabase.auth.signUp({ email, password, options: { data: { username }, emailRedirectTo: window.location.origin } });
+      if(error) throw error;
+      setMessage('Account created! Check your email and click the confirmation link before logging in.');
+      form.reset();
+    } else {
+      const identifier = $('tpEmail').value.trim();
+      // Login form accepts either email or username in the email field.
+      if(identifier.includes('@')) {
+        const { error } = await supabase.auth.signInWithPassword({ email: identifier.toLowerCase(), password });
+        if(error) throw error;
+      } else {
+        const response = await fetch('/.netlify/functions/username-login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:identifier.toLowerCase(),password}) });
+        const result = await response.json();
+        if(!response.ok) throw new Error(result.error || 'Invalid username or password.');
+        const { error } = await supabase.auth.setSession({ access_token: result.access_token, refresh_token: result.refresh_token });
+        if(error) throw error;
+      }
+      const { data } = await supabase.auth.getUser();
+      setMessage(`Logged in${data.user?.email ? ' as ' + data.user.email : ''}.`);
+      $('tpAuthOpen').textContent = 'Account';
+      setTimeout(() => overlay.classList.remove('open'), 1200);
+    }
+  } catch(err) { setMessage(err.message || 'Something went wrong. Please try again.'); }
+  finally { submit.disabled = false; }
+});
+supabase.auth.onAuthStateChange((_event, session) => {
+  if(session) $('tpAuthOpen').textContent = 'Account / Logout';
+  else $('tpAuthOpen').textContent = 'Login / Sign up';
+});
+setMode('login');
+</script>
+
+</body>
+</html>
